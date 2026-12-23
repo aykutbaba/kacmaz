@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Sofia Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-tag: "Sofia Sans Extra Condensed Variable", "Roboto Condensed", "Arial Narrow", sans-serif;
+
+  --color-field: #107c10;
+  --color-field-dark: #0a5a0a;
+  --color-tag: #ffd60a;
+  --color-ink: #101a10;
+  --color-paper: #edf2ea;
+  --color-line: #d2dccc;
+  --color-mute: #51604b;
+  --color-no: #c2151b;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-tag);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-tag);
+  }
+
+  button,
+  select,
+  summary {
+    cursor: pointer;
+  }
+}
+
+/* The price-tag silhouette used by the brand mark. */
+@utility tag-shape {
+  clip-path: polygon(0.55em 0, 100% 0, 100% 100%, 0.55em 100%, 0 50%);
+}
+
+@utility page-width {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 82rem;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+@utility display {
+  font-family: var(--font-tag);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 0.88;
+}
+
+@keyframes stamp {
+  from {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+}
+
+@keyframes sweep {
+  to {
+    transform: translateX(400%);
+  }
+}
+
+@utility animate-stamp {
+  animation: stamp 260ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@utility animate-sweep {
+  animation: sweep 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
